@@ -1,0 +1,603 @@
+{
+ "f2l": [
+  {
+   "case": "B1",
+   "group": "Cơ bản",
+   "alg": "U' F' U F"
+  },
+  {
+   "case": "B2",
+   "group": "Cơ bản",
+   "alg": "U R U' R'"
+  },
+  {
+   "case": "B3",
+   "group": "Cơ bản",
+   "alg": "F' U' F"
+  },
+  {
+   "case": "B4",
+   "group": "Cơ bản",
+   "alg": "R U R'"
+  },
+  {
+   "case": "AE1",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "R U' R' U R U' R' U2 R U' R'"
+  },
+  {
+   "case": "AE2",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U' R U2 R' U F' U' F"
+  },
+  {
+   "case": "AE3",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "R U' R' U2 F' U' F"
+  },
+  {
+   "case": "AE4",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "F' U F U2 R U R'"
+  },
+  {
+   "case": "AE5",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U' R U' R' U R U R'"
+  },
+  {
+   "case": "AE6",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "d R' U R U' R' U' R"
+  },
+  {
+   "case": "AE7",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U F' U' F U2 F' U F"
+  },
+  {
+   "case": "AE8",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U' R U R' U' R U2 R'"
+  },
+  {
+   "case": "AE9",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U' R U R' U R U R'"
+  },
+  {
+   "case": "AE10",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U' R U' R' U F' U' F"
+  },
+  {
+   "case": "AE11",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "y' U R' U2 R U2 R' U R"
+  },
+  {
+   "case": "AE12",
+   "group": "Góc có màu trắng hướng sang bên",
+   "alg": "U' R U2 R' U2 R U' R'"
+  },
+  {
+   "case": "UP1",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "R U R' U2 R U R' U' R U R'"
+  },
+  {
+   "case": "UP2",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "R U R' U R U2 R' F' U2 F"
+  },
+  {
+   "case": "UP3",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "F' U2 F U F' U' F"
+  },
+  {
+   "case": "UP4",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "R U2 R' U' R U R'"
+  },
+  {
+   "case": "UP5",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "U' F' U2 F U' F' U F"
+  },
+  {
+   "case": "UP6",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "U R U2 R' U R U' R'"
+  },
+  {
+   "case": "UP7",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "U2 R U R' U R U' R'"
+  },
+  {
+   "case": "UP8",
+   "group": "Góc có màu trắng hướng lên trên",
+   "alg": "U2 F' U' F U' F' U F"
+  },
+  {
+   "case": "BT1",
+   "group": "Góc ở tầng dưới và cạnh ở tầng trên",
+   "alg": "U R U' R' U' F' U F"
+  },
+  {
+   "case": "BT2",
+   "group": "Góc ở tầng dưới và cạnh ở tầng trên",
+   "alg": "U' F' U F U R U' R'"
+  },
+  {
+   "case": "BT3",
+   "group": "Góc ở tầng dưới và cạnh ở tầng trên",
+   "alg": "F' U F U' F' U F"
+  },
+  {
+   "case": "BT4",
+   "group": "Góc ở tầng dưới và cạnh ở tầng trên",
+   "alg": "R U' R' U R U' R'"
+  },
+  {
+   "case": "BT5",
+   "group": "Góc ở tầng dưới và cạnh ở tầng trên",
+   "alg": "U' (R U R' U') R U R'"
+  },
+  {
+   "case": "BT6",
+   "group": "Góc ở tầng dưới và cạnh ở tầng trên",
+   "alg": "U' R U' R' F' U' F"
+  },
+  {
+   "case": "TM1",
+   "group": "Góc ở tầng trên và cạnh ở tầng giữa",
+   "alg": "(R U R' U') (R U R' U') R U R'"
+  },
+  {
+   "case": "TM2",
+   "group": "Góc ở tầng trên và cạnh ở tầng giữa",
+   "alg": "R U' R' F' U2 F"
+  },
+  {
+   "case": "TM3",
+   "group": "Góc ở tầng trên và cạnh ở tầng giữa",
+   "alg": "U' R U2 R' U R U R'"
+  },
+  {
+   "case": "TM4",
+   "group": "Góc ở tầng trên và cạnh ở tầng giữa",
+   "alg": "U' R U' R' U2 R U' R'"
+  },
+  {
+   "case": "TM5",
+   "group": "Góc ở tầng trên và cạnh ở tầng giữa",
+   "alg": "d R' U' R d' R U R'"
+  },
+  {
+   "case": "TM6",
+   "group": "Góc ở tầng trên và cạnh ở tầng giữa",
+   "alg": "U' R U R' d R' U' R"
+  },
+  {
+   "case": "BM2",
+   "group": "Góc ở tầng dưới và cạnh ở tầng giữa",
+   "alg": "R U2 R' U R U2 R' U F' U' F"
+  },
+  {
+   "case": "BM3",
+   "group": "Góc ở tầng dưới và cạnh ở tầng giữa",
+   "alg": "R U' R' U R U2 R' U R U' R'"
+  },
+  {
+   "case": "BM4",
+   "group": "Góc ở tầng dưới và cạnh ở tầng giữa",
+   "alg": "(R U R' U') R U2 R' U' R U R'"
+  },
+  {
+   "case": "BM5",
+   "group": "Góc ở tầng dưới và cạnh ở tầng giữa",
+   "alg": "R U' R' U2 F' U' F U' F' U F"
+  },
+  {
+   "case": "BM6",
+   "group": "Góc ở tầng dưới và cạnh ở tầng giữa",
+   "alg": "F' U F U2 R U R' U R U' R'"
+  }
+ ],
+ "oll": [
+  {
+   "case": "CR1",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "R U2 R' U' (R U R' U') R U' R'"
+  },
+  {
+   "case": "CR2",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "R U2 R2 U' R2 U' R2 U2 R"
+  },
+  {
+   "case": "CR3",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "L' U R U' L U R'"
+  },
+  {
+   "case": "CR4",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "R U' L' U R' U' L"
+  },
+  {
+   "case": "CR5",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "R2 D' R U2 R' D R U2 R"
+  },
+  {
+   "case": "CR6",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "r U R' U' r' F R F'"
+  },
+  {
+   "case": "CR7",
+   "group": "Các cạnh đã đúng hướng",
+   "alg": "R' F' L' F R F' L F"
+  },
+  {
+   "case": "PT1",
+   "group": "Chấm",
+   "alg": "R U2 R2 F R F' U2 R' F R F'"
+  },
+  {
+   "case": "PT2",
+   "group": "Chấm",
+   "alg": "F (R U R' U') F' f (R U R' U') f'"
+  },
+  {
+   "case": "PT3",
+   "group": "Chấm",
+   "alg": "M R U R' U r U2 r' U M'"
+  },
+  {
+   "case": "PT4",
+   "group": "Chấm",
+   "alg": "M U' r U2 r' U' R U' R2 r"
+  },
+  {
+   "case": "PT5",
+   "group": "Chấm",
+   "alg": "R U R' U R' F R F' U2 R' F R F'"
+  },
+  {
+   "case": "PT6",
+   "group": "Chấm",
+   "alg": "r' R U (R U R' U') r2 R2 U R U' r'"
+  },
+  {
+   "case": "PT7",
+   "group": "Chấm",
+   "alg": "r' R U (R U R' U') r R2 F R F'"
+  },
+  {
+   "case": "PT8",
+   "group": "Chấm",
+   "alg": "F R U R' d R' U2 R' F R F'"
+  },
+  {
+   "case": "LN1",
+   "group": "Đường thẳng",
+   "alg": "R U R' U R d' R U' R' F'"
+  },
+  {
+   "case": "LN2",
+   "group": "Đường thẳng",
+   "alg": "R U' y R2 D R' U2 R D' R2 d R'"
+  },
+  {
+   "case": "LN3",
+   "group": "Đường thẳng",
+   "alg": "f (R U R' U') (R U R' U') f'"
+  },
+  {
+   "case": "LN4",
+   "group": "Đường thẳng",
+   "alg": "F (R U R' U') x R U' L U R' U' r'"
+  },
+  {
+   "case": "SL1",
+   "group": "Chữ L nhỏ",
+   "alg": "r U R' U R U' R' U R U2 r'"
+  },
+  {
+   "case": "SL2",
+   "group": "Chữ L nhỏ",
+   "alg": "R' F R' F' R2 U2 y R' F R F'"
+  },
+  {
+   "case": "SL3",
+   "group": "Chữ L nhỏ",
+   "alg": "F' L' U' L U L' U' L U F"
+  },
+  {
+   "case": "SL4",
+   "group": "Chữ L nhỏ",
+   "alg": "r' U' R U' R' U R U' R' U2 r"
+  },
+  {
+   "case": "SL5",
+   "group": "Chữ L nhỏ",
+   "alg": "R B' R B R2 U2 F R' F' R"
+  },
+  {
+   "case": "SL6",
+   "group": "Chữ L nhỏ",
+   "alg": "F (R U R' U') (R U R' U') F'"
+  },
+  {
+   "case": "Q1",
+   "group": "Hình vuông",
+   "alg": "r U2 R' U' R U' r'"
+  },
+  {
+   "case": "Q2",
+   "group": "Hình vuông",
+   "alg": "l' U2 L U L' U l"
+  },
+  {
+   "case": "SZ1",
+   "group": "Tia chớp",
+   "alg": "L F R' F R F2 L'"
+  },
+  {
+   "case": "SZ2",
+   "group": "Tia chớp",
+   "alg": "U2 r R2 U' R U' R' U2 R U' M"
+  },
+  {
+   "case": "SZ3",
+   "group": "Tia chớp",
+   "alg": "R U' R' U2 R U y R U' R' U' F'"
+  },
+  {
+   "case": "SZ4",
+   "group": "Tia chớp",
+   "alg": "R2 U R' B' R U' R2 U l U l'"
+  },
+  {
+   "case": "SZ5",
+   "group": "Tia chớp",
+   "alg": "r' U' R U' R' U2 r"
+  },
+  {
+   "case": "SZ6",
+   "group": "Tia chớp",
+   "alg": "F' L' U' L U F U' F' L' U' L U F"
+  },
+  {
+   "case": "SZ7",
+   "group": "Tia chớp",
+   "alg": "U' L' U L U2 L' U' y' L' U L U F"
+  },
+  {
+   "case": "SZ8",
+   "group": "Tia chớp",
+   "alg": "L2 U' L B L' U L2 U' r' U' r"
+  },
+  {
+   "case": "FSH1",
+   "group": "Con cá",
+   "alg": "F R U' R' U' R U R' F'"
+  },
+  {
+   "case": "FSH2",
+   "group": "Con cá",
+   "alg": "L U2 L2 B L B' L U2 L'"
+  },
+  {
+   "case": "FSH3",
+   "group": "Con cá",
+   "alg": "R' U' R y' x' R U' R' F R U R'"
+  },
+  {
+   "case": "FSH4",
+   "group": "Con cá",
+   "alg": "L U L' y x' L' U L F' L' U' L"
+  },
+  {
+   "case": "C1",
+   "group": "Hình chữ C",
+   "alg": "F' L' U' L y' R U' R' U2 R"
+  },
+  {
+   "case": "C2",
+   "group": "Hình chữ C",
+   "alg": "R U R2 U' R' F R U R U' F'"
+  },
+  {
+   "case": "L1",
+   "group": "Chữ L lớn",
+   "alg": "R' F R U R' F' R y L U' L'"
+  },
+  {
+   "case": "L2",
+   "group": "Chữ L lớn",
+   "alg": "L' B' L R' U' R U L' B L"
+  },
+  {
+   "case": "L3",
+   "group": "Chữ L lớn",
+   "alg": "L F' L' U' L F L' y' R' U R"
+  },
+  {
+   "case": "L4",
+   "group": "Chữ L lớn",
+   "alg": "R B R' L U L' U' R B' R'"
+  },
+  {
+   "case": "P1",
+   "group": "Hình chữ P",
+   "alg": "F U R U' R' F'"
+  },
+  {
+   "case": "P2",
+   "group": "Hình chữ P",
+   "alg": "L d R' d' L' U L F L'"
+  },
+  {
+   "case": "P3",
+   "group": "Hình chữ P",
+   "alg": "F' U' L' U L F"
+  },
+  {
+   "case": "P4",
+   "group": "Hình chữ P",
+   "alg": "R' d' L d R U' R' F' R"
+  },
+  {
+   "case": "T1",
+   "group": "Hình chữ T",
+   "alg": "R U R' U' R' F R F'"
+  },
+  {
+   "case": "T2",
+   "group": "Hình chữ T",
+   "alg": "F R U R' U' F'"
+  },
+  {
+   "case": "W1",
+   "group": "Hình chữ W",
+   "alg": "R U R' U R U' R' U' R' F R F'"
+  },
+  {
+   "case": "W2",
+   "group": "Hình chữ W",
+   "alg": "L' U' L U' L' U L U L F' L' F"
+  },
+  {
+   "case": "Z1",
+   "group": "Hình chữ Z",
+   "alg": "R' F (R U R' U') y L' d R"
+  },
+  {
+   "case": "Z2",
+   "group": "Hình chữ Z",
+   "alg": "L F' L' U' L U y' R d' L'"
+  },
+  {
+   "case": "4C1",
+   "group": "Các góc đã đúng hướng",
+   "alg": "M' U' M U2 M' U' M"
+  },
+  {
+   "case": "4C2",
+   "group": "Các góc đã đúng hướng",
+   "alg": "L' (R U R' U') L R' F R F'"
+  }
+ ],
+ "pll": [
+  {
+   "case": "U1",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "R U R' U R' U' R2 U' R' U R' U R"
+  },
+  {
+   "case": "U2",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "R' U R' U' R' U' R' U R U R2"
+  },
+  {
+   "case": "Z",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "M2 U' M2 U' M' U2 M2 U2 M' U2"
+  },
+  {
+   "case": "H",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "M2 U M2 U2 M2 U M2"
+  },
+  {
+   "case": "A1",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "R U R' F' r U R' U' r' F R2 U' R'"
+  },
+  {
+   "case": "A2",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "R U R2 F' r U R U' r' F R U' R'"
+  },
+  {
+   "case": "E",
+   "group": "Cơ bản: Các cạnh đã đúng hướng",
+   "alg": "X' R U' R' D R U R' D' R U R' D R U' R' D'"
+  },
+  {
+   "case": "J1",
+   "group": "Nâng cao",
+   "alg": "R U R' F' (R U R' U') R' F R2 U' R'"
+  },
+  {
+   "case": "J2",
+   "group": "Nâng cao",
+   "alg": "R' U' R2 B R' U' R' U R B' R' U R"
+  },
+  {
+   "case": "T",
+   "group": "Nâng cao",
+   "alg": "(R U R' U') R' F R2 U' R' U' R U R' F'"
+  },
+  {
+   "case": "F",
+   "group": "Nâng cao",
+   "alg": "R' U' F' (R U R' U') R' F R2 U' R' U' R U R' U R"
+  },
+  {
+   "case": "Y",
+   "group": "Nâng cao",
+   "alg": "F R U' R' U' R U R' F' (R U R' U') R' F R F'"
+  },
+  {
+   "case": "V",
+   "group": "Nâng cao",
+   "alg": "R' U R' U' Y R' F' R2 U' R' U R' F R F"
+  },
+  {
+   "case": "R1",
+   "group": "Nâng cao",
+   "alg": "R' U2 R U2 R' F (R U R' U') R' F' R2"
+  },
+  {
+   "case": "R2",
+   "group": "Nâng cao",
+   "alg": "R U' R' U' R U R D R' U' R D' R' U2 R'"
+  },
+  {
+   "case": "N1",
+   "group": "Nâng cao",
+   "alg": "R U R' U R U R' F' (R U R' U') R' F R2 U' R' U2 R U' R'"
+  },
+  {
+   "case": "N2",
+   "group": "Nâng cao",
+   "alg": "R' U' R U2 R' U' R2 B R' U' R' U R B' R' U R U R' U R"
+  },
+  {
+   "case": "G1",
+   "group": "Nâng cao",
+   "alg": "R2 u R' U R' U' R u' R2 F' U F"
+  },
+  {
+   "case": "G2",
+   "group": "Nâng cao",
+   "alg": "F' U' F R2 u R' U R U' R u' R2"
+  },
+  {
+   "case": "G3",
+   "group": "Nâng cao",
+   "alg": "R2 F2 R U2 R U2 R' F (R U R' U') R' F R2"
+  },
+  {
+   "case": "G4",
+   "group": "Nâng cao",
+   "alg": "R2 F' R U R U' R' F' R U2 R' U2 R' F2 R2"
+  }
+ ]
+}

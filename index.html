@@ -250,7 +250,7 @@ const DATA={
    "alg": "U' R U R' d R' U' R"
   },
   {
-   "case": "BM2",
+   "case": "BM1",
    "group": "Góc ở tầng dưới và cạnh ở tầng giữa",
    "alg": "R U2 R' U R U2 R' U F' U' F"
   },
@@ -312,7 +312,7 @@ const DATA={
    "alg": "R' F' L' F R F' L F"
   },
   {
-   "case": "PT1",
+   "case": "CR8",
    "group": "Chấm",
    "alg": "R U2 R2 F R F' U2 R' F R F'"
   },
@@ -694,7 +694,7 @@ document.getElementById('search').oninput=e=>{
    s.style.display=any?'':'none';});
 };
 /* ---- Cube engine ---- */
-const COLORS={U:'#f8f8f8',D:'#ffd500',F:'#009b48',B:'#0051ba',R:'#c41e3a',L:'#ff5800'};
+const COLORS={U:'#ffd500',D:'#f8f8f8',F:'#009b48',B:'#0051ba',R:'#c41e3a',L:'#ff5800'};
 const FACEDEF=[
  {n:[0,1,0],t:'rotateX(90deg) translateZ(32px)',c:'U'},
  {n:[0,-1,0],t:'rotateX(-90deg) translateZ(32px)',c:'D'},
@@ -816,41 +816,31 @@ function stickerAt(cs,pos,dir){
 function cell(x,y,w,h,fill,rx){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||4}" fill="${fill}" stroke="#0a0a0c" stroke-width="2.5"/>`;}
 function diagramSVG(sec,alg){
  const cs=simulateCase(alg);
- if(sec==='f2l'){
-  // isometric U / F / R faces
-  const S=20,ox=70,oy=62;
-  const pt=(a,b,c)=>[ox+(a-c)*S*0.866, oy+(a+c)*S*0.5-b*S];
-  const poly=(pts,fill)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="#0a0a0c" stroke-width="2.5" stroke-linejoin="round"/>`;
-  let out='';
-  // U face y=1: a=x 0..3, c=z 0..3 (x=a-1.5? use grid coords -1.5..1.5)
-  for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
-   const x0=-1.5+cI,z0=-1.5+r;
-   out+=poly([pt(x0,1.5,z0),pt(x0+1,1.5,z0),pt(x0+1,1.5,z0+1),pt(x0,1.5,z0+1)],
-     stickerAt(cs,[cI-1,1,r-1],[0,1,0]));}
-  // F face z=1: x cols, y rows top..bottom
-  for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
-   const x0=-1.5+cI,y0=1.5-r;
-   out+=poly([pt(x0,y0,1.5),pt(x0+1,y0,1.5),pt(x0+1,y0-1,1.5),pt(x0,y0-1,1.5)],
-     stickerAt(cs,[cI-1,1-r,1],[0,0,1]));}
-  // R face x=1: z cols front..back? c from 1.5 down
-  for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
-   const z0=1.5-cI,y0=1.5-r;
-   out+=poly([pt(1.5,y0,z0),pt(1.5,y0,z0-1),pt(1.5,y0-1,z0-1),pt(1.5,y0-1,z0)],
-     stickerAt(cs,[1,1-r,1-cI],[1,0,0]));}
-  return `<svg viewBox="0 0 140 140" role="img" aria-label="Trường hợp ${sec.toUpperCase()}">${out}</svg>`;
- }
- // OLL / PLL: U face + side strips
- const u=30,g=3,off=22;let out='';
- const grey=v=>sec==='oll'&&v!==COLORS.U?'#3a3f47':v;
- for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++)
-  out+=cell(off+cI*(u+g),off+r*(u+g),u,u,grey(stickerAt(cs,[cI-1,1,r-1],[0,1,0])),5);
- const strip=13;
- for(let cI=0;cI<3;cI++){ // B top strip
-  out+=cell(off+cI*(u+g),off-strip-3,u,strip,grey(stickerAt(cs,[cI-1,1,-1],[0,0,-1])),3);
-  out+=cell(off+cI*(u+g),off+3*(u+g),u,strip,grey(stickerAt(cs,[cI-1,1,1],[0,0,1])),3);
-  out+=cell(off-strip-3,off+cI*(u+g),strip,u,grey(stickerAt(cs,[-1,1,cI-1],[-1,0,0])),3);
-  out+=cell(off+3*(u+g),off+cI*(u+g),strip,u,grey(stickerAt(cs,[1,1,cI-1],[1,0,0])),3);
- }
+ // Isometric 3D cube, yellow face up (U), like the reference cards.
+ const S=21,ox=70,oy=64;
+ const pt=(a,b,c)=>[ox+(a-c)*S*0.866, oy+(a+c)*S*0.5-b*S];
+ const shrink=pts=>{const cx=pts.reduce((t,p)=>t+p[0],0)/4,cy=pts.reduce((t,p)=>t+p[1],0)/4;
+  return pts.map(p=>[cx+(p[0]-cx)*0.88,cy+(p[1]-cy)*0.88]);};
+ const poly=(pts,fill)=>`<polygon points="${shrink(pts).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="#0a0a0c" stroke-width="2" stroke-linejoin="round"/>`;
+ const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);
+  const r=Math.round(((n>>16)&255)*f),g=Math.round(((n>>8)&255)*f),b=Math.round((n&255)*f);
+  return `rgb(${r},${g},${b})`;};
+ const paint=(v,face)=>{let col=v;
+  if(sec==='oll'&&v!==COLORS.U)col='#3a3f47';
+  return face==='U'?col:face==='F'?shade(col.startsWith('#')?col:'#3a3f47',0.82):shade(col.startsWith('#')?col:'#3a3f47',0.62);};
+ let out='';
+ for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
+  const x0=-1.5+cI,z0=-1.5+r;
+  out+=poly([pt(x0,1.5,z0),pt(x0+1,1.5,z0),pt(x0+1,1.5,z0+1),pt(x0,1.5,z0+1)],
+    paint(stickerAt(cs,[cI-1,1,r-1],[0,1,0]),'U'));}
+ for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
+  const x0=-1.5+cI,y0=1.5-r;
+  out+=poly([pt(x0,y0,1.5),pt(x0+1,y0,1.5),pt(x0+1,y0-1,1.5),pt(x0,y0-1,1.5)],
+    paint(stickerAt(cs,[cI-1,1-r,1],[0,0,1]),'F'));}
+ for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
+  const z0=1.5-cI,y0=1.5-r;
+  out+=poly([pt(1.5,y0,z0),pt(1.5,y0,z0-1),pt(1.5,y0-1,z0-1),pt(1.5,y0-1,z0)],
+    paint(stickerAt(cs,[1,1-r,1-cI],[1,0,0]),'R'));}
  return `<svg viewBox="0 0 140 140" role="img" aria-label="Trường hợp ${sec.toUpperCase()}">${out}</svg>`;
 }
 document.querySelectorAll('.diagram').forEach(d=>{d.innerHTML=diagramSVG(d.dataset.sec,d.dataset.alg);});

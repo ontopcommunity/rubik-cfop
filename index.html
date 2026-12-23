@@ -21,7 +21,7 @@ section{margin-top:52px}h2{font-size:clamp(28px,5vw,44px);margin:0}.count{color:
 .case{display:inline-block;font-weight:800;color:#8fd3ff;background:rgba(80,170,255,.14);border:1px solid rgba(130,200,255,.35);padding:4px 11px;border-radius:999px;margin-bottom:12px}
 .alg{font-size:17px;font-weight:650;line-height:1.45;word-break:break-word}
 .diagram{display:grid;place-items:center;padding:14px 6px 12px;margin-bottom:12px;border-radius:18px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.diagram svg{width:128px;height:128px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.diagram img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
 .card .view{margin-top:auto;padding-top:12px}
 .view{margin-top:14px;color:#aeb8c4;font-size:14px}
 footer{text-align:center;color:#8b96a5;margin-top:64px;font-size:14px}footer a{color:#9fd0ff}
@@ -42,7 +42,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 .controls button:hover{background:rgba(255,255,255,.2)}.controls .play{background:#0a84ff;border-color:#0a84ff;min-width:64px}
 .speed{display:flex;align-items:center;gap:8px;color:#c7d2df}.speed input{width:110px;margin:0;padding:0}
 .step{text-align:center;color:#aeb8c4;margin-top:8px}.hint{text-align:center;color:#778391;font-size:13px;margin-top:6px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:12px;border-radius:20px}.alg{font-size:15px}.diagram svg{width:104px;height:104px}nav a{padding:8px 13px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:12px;border-radius:20px}.alg{font-size:15px}.diagram img{width:112px;height:112px}nav a{padding:8px 13px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
@@ -681,7 +681,7 @@ for(const sec of ['f2l','oll','pll']){
    const g=document.createElement('div');g.className='grid';s.appendChild(g);}
   const grid=s.lastChild;const b=document.createElement('button');b.className='card';
   b.dataset.search=(sec+' '+item.case+' '+item.group+' '+item.alg).toLowerCase();
-  b.innerHTML=`<span class="case">${sec.toUpperCase()} · ${item.case}</span><div class="diagram" data-sec="${sec}" data-alg="${item.alg}"></div><div class="alg">${item.alg}</div><div class="view">Xem animation 3D →</div>`;
+  b.innerHTML=`<span class="case">${sec.toUpperCase()} · ${item.case}</span><div class="diagram"><img src="img/${sec}/${item.case}.webp" alt="${sec.toUpperCase()} ${item.case}" loading="lazy" width="256" height="256"></div><div class="alg">${item.alg}</div><div class="view">Xem animation 3D →</div>`;
   b.onclick=()=>openAlg(sec,item);grid.appendChild(b);
  }
  main.appendChild(s);
@@ -791,59 +791,6 @@ stage.addEventListener('pointermove',e=>{if(!drag)return;
 stage.addEventListener('pointerup',()=>drag=null);
 stage.addEventListener('pointercancel',()=>drag=null);
 
-/* ---- Case diagrams: render from cube state (inverse algorithm), no external images ---- */
-function simulateCase(alg){
- const cs=[];
- for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)
-  cs.push({pos:[x,y,z],orig:[x,y,z],ori:[1,0,0,0,1,0,0,0,1]});
- const ms=parseAlg(alg);
- for(let i=ms.length-1;i>=0;i--){const m=ms[i],R=rotMat(m.ax,-m.ang);
-  for(const c of cs)if(m.layers.includes(Math.round(c.pos[m.ax]))){
-   c.pos=applyVec(R,c.pos).map(Math.round);c.ori=mul(R,c.ori).map(v=>Math.round(v*1e6)/1e6);}}
- return cs;
-}
-function stickerAt(cs,pos,dir){
- const c=cs.find(c=>c.pos[0]===pos[0]&&c.pos[1]===pos[1]&&c.pos[2]===pos[2]);
- if(!c)return '#222';
- const normals=[[[1,0,0],'R'],[[-1,0,0],'L'],[[0,1,0],'U'],[[0,-1,0],'D'],[[0,0,1],'F'],[[0,0,-1],'B']];
- for(const [n,col] of normals){
-  if(c.orig[0]!==n[0]&&n[0])continue; if(c.orig[1]!==n[1]&&n[1])continue; if(c.orig[2]!==n[2]&&n[2])continue;
-  const w=applyVec(c.ori,n).map(Math.round);
-  if(w[0]===dir[0]&&w[1]===dir[1]&&w[2]===dir[2])return COLORS[col];
- }
- return '#222';
-}
-function cell(x,y,w,h,fill,rx){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||4}" fill="${fill}" stroke="#0a0a0c" stroke-width="2.5"/>`;}
-function diagramSVG(sec,alg){
- const cs=simulateCase(alg);
- // Isometric 3D cube, yellow face up (U), like the reference cards.
- const S=21,ox=70,oy=64;
- const pt=(a,b,c)=>[ox+(a-c)*S*0.866, oy+(a+c)*S*0.5-b*S];
- const shrink=pts=>{const cx=pts.reduce((t,p)=>t+p[0],0)/4,cy=pts.reduce((t,p)=>t+p[1],0)/4;
-  return pts.map(p=>[cx+(p[0]-cx)*0.88,cy+(p[1]-cy)*0.88]);};
- const poly=(pts,fill)=>`<polygon points="${shrink(pts).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="#0a0a0c" stroke-width="2" stroke-linejoin="round"/>`;
- const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);
-  const r=Math.round(((n>>16)&255)*f),g=Math.round(((n>>8)&255)*f),b=Math.round((n&255)*f);
-  return `rgb(${r},${g},${b})`;};
- const paint=(v,face)=>{let col=v;
-  if(sec==='oll'&&v!==COLORS.U)col='#3a3f47';
-  return face==='U'?col:face==='F'?shade(col.startsWith('#')?col:'#3a3f47',0.82):shade(col.startsWith('#')?col:'#3a3f47',0.62);};
- let out='';
- for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
-  const x0=-1.5+cI,z0=-1.5+r;
-  out+=poly([pt(x0,1.5,z0),pt(x0+1,1.5,z0),pt(x0+1,1.5,z0+1),pt(x0,1.5,z0+1)],
-    paint(stickerAt(cs,[cI-1,1,r-1],[0,1,0]),'U'));}
- for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
-  const x0=-1.5+cI,y0=1.5-r;
-  out+=poly([pt(x0,y0,1.5),pt(x0+1,y0,1.5),pt(x0+1,y0-1,1.5),pt(x0,y0-1,1.5)],
-    paint(stickerAt(cs,[cI-1,1-r,1],[0,0,1]),'F'));}
- for(let r=0;r<3;r++)for(let cI=0;cI<3;cI++){
-  const z0=1.5-cI,y0=1.5-r;
-  out+=poly([pt(1.5,y0,z0),pt(1.5,y0,z0-1),pt(1.5,y0-1,z0-1),pt(1.5,y0-1,z0)],
-    paint(stickerAt(cs,[1,1-r,1-cI],[1,0,0]),'R'));}
- return `<svg viewBox="0 0 140 140" role="img" aria-label="Trường hợp ${sec.toUpperCase()}">${out}</svg>`;
-}
-document.querySelectorAll('.diagram').forEach(d=>{d.innerHTML=diagramSVG(d.dataset.sec,d.dataset.alg);});
 const speedEl=document.getElementById('speed'),speedVal=document.getElementById('speedval');
 speedEl.addEventListener('input',()=>speedVal.textContent=parseFloat(speedEl.value)+'×');
 </script></body></html>
